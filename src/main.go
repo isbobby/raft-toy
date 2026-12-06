@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 	"net"
+	"raft-toy/internal/config"
 	"raft-toy/internal/raft"
 	pb "raft-toy/pb/raft"
 
@@ -16,9 +17,14 @@ func main() {
 		log.Fatal(err)
 	}
 
+	cfg := config.Load()
+
 	grpcServer := grpc.NewServer()
 
-	raftService := raft.NewService()
+	raftService, err := raft.NewService(cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	pb.RegisterRaftServiceServer(grpcServer, raftService)
 
