@@ -9,12 +9,18 @@ service RaftService {
   rpc RequestVote(RequestVoteRequest) returns (RequestVoteResponse);
   rpc AppendEntries(AppendEntriesRequest) returns (AppendEntriesResponse);
   rpc InstallSnapshot(InstallSnapshotRequest) returns (InstallSnapshotResponse);
+
+  rpc RegisterPeers(RegisterPeersRequest) returns (RegisterPeersResponse);
 }
 
 message RequestVoteRequest {}
-message AppendEntriesRequest {}
+message AppendEntriesRequest {
+  string content = 1;
+}
 message InstallSnapshotRequest {}
+message RegisterPeersRequest {}
 
 message RequestVoteResponse {}
 message AppendEntriesResponse {}
 message InstallSnapshotResponse {}
+message RegisterPeersResponse {}

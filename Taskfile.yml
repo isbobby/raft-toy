@@ -14,3 +14,25 @@ tasks:
           --go-grpc_out={{.DST_DIR}}/src \
           {{.SRC_DIR}}/contracts/raft_service.proto
     silent: false
+
+  raft:start:
+    desc: "Start raft server"
+    env:
+      RAFT_LOG_FILEPATH: /tmp/logs
+    cmds:
+      - |
+        go build -C {{.SRC_DIR}}/src/. -o ../tmp/main
+        {{.SRC_DIR}}/tmp/main
+    silent: false
+
+  raft:append:
+    desc: "Makes an AppendEntries call to local instance"
+    vars:
+      ADDR: '{{.ADDR | default "localhost:50051"}}'
+      CONTENT: '{{.CONTENT | default "hello"}}'
+    cmds:
+      - |
+        grpcurl -plaintext \
+          -d '{"content": "{{.CONTENT}}"}' \
+          {{.ADDR}} \
+          raft.consensus.v1.RaftService/AppendEntries

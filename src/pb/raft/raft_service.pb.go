@@ -59,6 +59,7 @@ func (*RequestVoteRequest) Descriptor() ([]byte, []int) {
 
 type AppendEntriesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Content       string                 `protobuf:"bytes,1,opt,name=content,proto3" json:"content,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -91,6 +92,13 @@ func (x *AppendEntriesRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AppendEntriesRequest.ProtoReflect.Descriptor instead.
 func (*AppendEntriesRequest) Descriptor() ([]byte, []int) {
 	return file_contracts_raft_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AppendEntriesRequest) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
 }
 
 type InstallSnapshotRequest struct {
@@ -129,6 +137,42 @@ func (*InstallSnapshotRequest) Descriptor() ([]byte, []int) {
 	return file_contracts_raft_service_proto_rawDescGZIP(), []int{2}
 }
 
+type RegisterPeersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegisterPeersRequest) Reset() {
+	*x = RegisterPeersRequest{}
+	mi := &file_contracts_raft_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterPeersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterPeersRequest) ProtoMessage() {}
+
+func (x *RegisterPeersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_raft_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterPeersRequest.ProtoReflect.Descriptor instead.
+func (*RegisterPeersRequest) Descriptor() ([]byte, []int) {
+	return file_contracts_raft_service_proto_rawDescGZIP(), []int{3}
+}
+
 type RequestVoteResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -137,7 +181,7 @@ type RequestVoteResponse struct {
 
 func (x *RequestVoteResponse) Reset() {
 	*x = RequestVoteResponse{}
-	mi := &file_contracts_raft_service_proto_msgTypes[3]
+	mi := &file_contracts_raft_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -149,7 +193,7 @@ func (x *RequestVoteResponse) String() string {
 func (*RequestVoteResponse) ProtoMessage() {}
 
 func (x *RequestVoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_raft_service_proto_msgTypes[3]
+	mi := &file_contracts_raft_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -162,7 +206,7 @@ func (x *RequestVoteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestVoteResponse.ProtoReflect.Descriptor instead.
 func (*RequestVoteResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_raft_service_proto_rawDescGZIP(), []int{3}
+	return file_contracts_raft_service_proto_rawDescGZIP(), []int{4}
 }
 
 type AppendEntriesResponse struct {
@@ -173,7 +217,7 @@ type AppendEntriesResponse struct {
 
 func (x *AppendEntriesResponse) Reset() {
 	*x = AppendEntriesResponse{}
-	mi := &file_contracts_raft_service_proto_msgTypes[4]
+	mi := &file_contracts_raft_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -185,7 +229,7 @@ func (x *AppendEntriesResponse) String() string {
 func (*AppendEntriesResponse) ProtoMessage() {}
 
 func (x *AppendEntriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_raft_service_proto_msgTypes[4]
+	mi := &file_contracts_raft_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -198,7 +242,7 @@ func (x *AppendEntriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppendEntriesResponse.ProtoReflect.Descriptor instead.
 func (*AppendEntriesResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_raft_service_proto_rawDescGZIP(), []int{4}
+	return file_contracts_raft_service_proto_rawDescGZIP(), []int{5}
 }
 
 type InstallSnapshotResponse struct {
@@ -209,7 +253,7 @@ type InstallSnapshotResponse struct {
 
 func (x *InstallSnapshotResponse) Reset() {
 	*x = InstallSnapshotResponse{}
-	mi := &file_contracts_raft_service_proto_msgTypes[5]
+	mi := &file_contracts_raft_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -221,7 +265,7 @@ func (x *InstallSnapshotResponse) String() string {
 func (*InstallSnapshotResponse) ProtoMessage() {}
 
 func (x *InstallSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contracts_raft_service_proto_msgTypes[5]
+	mi := &file_contracts_raft_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -234,7 +278,43 @@ func (x *InstallSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*InstallSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_contracts_raft_service_proto_rawDescGZIP(), []int{5}
+	return file_contracts_raft_service_proto_rawDescGZIP(), []int{6}
+}
+
+type RegisterPeersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegisterPeersResponse) Reset() {
+	*x = RegisterPeersResponse{}
+	mi := &file_contracts_raft_service_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegisterPeersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegisterPeersResponse) ProtoMessage() {}
+
+func (x *RegisterPeersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_contracts_raft_service_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegisterPeersResponse.ProtoReflect.Descriptor instead.
+func (*RegisterPeersResponse) Descriptor() ([]byte, []int) {
+	return file_contracts_raft_service_proto_rawDescGZIP(), []int{7}
 }
 
 var File_contracts_raft_service_proto protoreflect.FileDescriptor
@@ -242,16 +322,20 @@ var File_contracts_raft_service_proto protoreflect.FileDescriptor
 const file_contracts_raft_service_proto_rawDesc = "" +
 	"\n" +
 	"\x1ccontracts/raft_service.proto\x12\x11raft.consensus.v1\"\x14\n" +
-	"\x12RequestVoteRequest\"\x16\n" +
-	"\x14AppendEntriesRequest\"\x18\n" +
-	"\x16InstallSnapshotRequest\"\x15\n" +
+	"\x12RequestVoteRequest\"0\n" +
+	"\x14AppendEntriesRequest\x12\x18\n" +
+	"\acontent\x18\x01 \x01(\tR\acontent\"\x18\n" +
+	"\x16InstallSnapshotRequest\"\x16\n" +
+	"\x14RegisterPeersRequest\"\x15\n" +
 	"\x13RequestVoteResponse\"\x17\n" +
 	"\x15AppendEntriesResponse\"\x19\n" +
-	"\x17InstallSnapshotResponse2\xb9\x02\n" +
+	"\x17InstallSnapshotResponse\"\x17\n" +
+	"\x15RegisterPeersResponse2\x9d\x03\n" +
 	"\vRaftService\x12\\\n" +
 	"\vRequestVote\x12%.raft.consensus.v1.RequestVoteRequest\x1a&.raft.consensus.v1.RequestVoteResponse\x12b\n" +
 	"\rAppendEntries\x12'.raft.consensus.v1.AppendEntriesRequest\x1a(.raft.consensus.v1.AppendEntriesResponse\x12h\n" +
-	"\x0fInstallSnapshot\x12).raft.consensus.v1.InstallSnapshotRequest\x1a*.raft.consensus.v1.InstallSnapshotResponseB\tZ\apb/raftb\x06proto3"
+	"\x0fInstallSnapshot\x12).raft.consensus.v1.InstallSnapshotRequest\x1a*.raft.consensus.v1.InstallSnapshotResponse\x12b\n" +
+	"\rRegisterPeers\x12'.raft.consensus.v1.RegisterPeersRequest\x1a(.raft.consensus.v1.RegisterPeersResponseB\tZ\apb/raftb\x06proto3"
 
 var (
 	file_contracts_raft_service_proto_rawDescOnce sync.Once
@@ -265,24 +349,28 @@ func file_contracts_raft_service_proto_rawDescGZIP() []byte {
 	return file_contracts_raft_service_proto_rawDescData
 }
 
-var file_contracts_raft_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_contracts_raft_service_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_contracts_raft_service_proto_goTypes = []any{
 	(*RequestVoteRequest)(nil),      // 0: raft.consensus.v1.RequestVoteRequest
 	(*AppendEntriesRequest)(nil),    // 1: raft.consensus.v1.AppendEntriesRequest
 	(*InstallSnapshotRequest)(nil),  // 2: raft.consensus.v1.InstallSnapshotRequest
-	(*RequestVoteResponse)(nil),     // 3: raft.consensus.v1.RequestVoteResponse
-	(*AppendEntriesResponse)(nil),   // 4: raft.consensus.v1.AppendEntriesResponse
-	(*InstallSnapshotResponse)(nil), // 5: raft.consensus.v1.InstallSnapshotResponse
+	(*RegisterPeersRequest)(nil),    // 3: raft.consensus.v1.RegisterPeersRequest
+	(*RequestVoteResponse)(nil),     // 4: raft.consensus.v1.RequestVoteResponse
+	(*AppendEntriesResponse)(nil),   // 5: raft.consensus.v1.AppendEntriesResponse
+	(*InstallSnapshotResponse)(nil), // 6: raft.consensus.v1.InstallSnapshotResponse
+	(*RegisterPeersResponse)(nil),   // 7: raft.consensus.v1.RegisterPeersResponse
 }
 var file_contracts_raft_service_proto_depIdxs = []int32{
 	0, // 0: raft.consensus.v1.RaftService.RequestVote:input_type -> raft.consensus.v1.RequestVoteRequest
 	1, // 1: raft.consensus.v1.RaftService.AppendEntries:input_type -> raft.consensus.v1.AppendEntriesRequest
 	2, // 2: raft.consensus.v1.RaftService.InstallSnapshot:input_type -> raft.consensus.v1.InstallSnapshotRequest
-	3, // 3: raft.consensus.v1.RaftService.RequestVote:output_type -> raft.consensus.v1.RequestVoteResponse
-	4, // 4: raft.consensus.v1.RaftService.AppendEntries:output_type -> raft.consensus.v1.AppendEntriesResponse
-	5, // 5: raft.consensus.v1.RaftService.InstallSnapshot:output_type -> raft.consensus.v1.InstallSnapshotResponse
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
+	3, // 3: raft.consensus.v1.RaftService.RegisterPeers:input_type -> raft.consensus.v1.RegisterPeersRequest
+	4, // 4: raft.consensus.v1.RaftService.RequestVote:output_type -> raft.consensus.v1.RequestVoteResponse
+	5, // 5: raft.consensus.v1.RaftService.AppendEntries:output_type -> raft.consensus.v1.AppendEntriesResponse
+	6, // 6: raft.consensus.v1.RaftService.InstallSnapshot:output_type -> raft.consensus.v1.InstallSnapshotResponse
+	7, // 7: raft.consensus.v1.RaftService.RegisterPeers:output_type -> raft.consensus.v1.RegisterPeersResponse
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -299,7 +387,7 @@ func file_contracts_raft_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contracts_raft_service_proto_rawDesc), len(file_contracts_raft_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
